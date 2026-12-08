@@ -983,7 +983,29 @@
 \item 已知\(\lim\limits_{n\to\infty} a_n = 1,\ \lim\limits_{n\to\infty} b_n = 2\)，求\(\lim\limits_{n\to\infty} \frac{a_1 b_n + a_2 b_{n-1} + \dots + a_n b_1}{n}\)．
 
   \ifshowsol
-    可以模仿例~\ref{eg:limavg}的思路来证明这个极限的值是\(2\)．
+    可以模仿例~\ref{eg:limavg}的思路来证明这个极限的值是\(2\)．也可以证明如下．
+
+    \begin{proof}
+      有
+      \begin{align*}
+        \lim_{n\to\infty} \frac 1n \sum_{k=1}^n a_k b_{n-k+1}
+        &= \lim_{n\to\infty} \frac 1n \sum_{k=1}^n (1 + a_k - 1) b_{n-k+1} \\
+        &= \lim_{n\to\infty} \frac 1n \sum_{k=1}^n b_{n-k+1} + \lim_{n\to\infty} \frac 1n \sum_{k=1}^n (a_k - 1) b_{n-k+1} \\
+        &= 2 + \lim_{n\to\infty} \frac 1n \sum_{k=1}^n (a_k - 1) b_{n-k+1}.
+      \end{align*}
+      由条件可知，数列\(\Seq{\abs{\,b_n}}\)收敛，从而有界，记\(M\!\)为它的某个上界．那么，
+      \begin{equation*}
+        0
+        \le \abs*{\,\frac 1n \sum_{k=1}^n (a_k - 1) b_{n-k+1}\,}
+        \le \frac 1n \sum_{k=1}^n \abs*{(a_k - 1) b_{n-k+1}}
+        \le \frac Mn \sum_{k=1}^n \abs*{(a_k - 1)}.
+      \end{equation*}
+      由夹逼定理可知，有
+      \begin{equation*}
+        \lim_{n\to\infty} \frac 1n \sum_{k=1}^n (a_k - 1) b_{n-k+1} = 0.
+        \qedhere
+      \end{equation*}
+    \end{proof}
   \fi
 \end{enumerate}
 \fi
