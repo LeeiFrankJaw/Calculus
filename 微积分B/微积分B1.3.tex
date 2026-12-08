@@ -7,7 +7,7 @@
   \label{defn:cont}
   函数\(\,f\mkern2mu\)在点\(x_0\)处连续，点\(x_0\)是函数\(\,f\mkern2mu\)的连续点，当且仅当：对于任意的\(ε > 0\)，存在\(δ > 0\)使得当\(x\)在函数\(f\)的定义域上且\(\abs*{\,x-x_0} < δ\)时都有\(\abs*{\mkern6mu f(x) - f(x_0)} < ε\)．
   \begin{remark}
-    可以思考一下，为什么不把连续定义成 \(\!\lim\limits_{\,x\to x_0\!} \,f(x) = \,f(x_0)\)．
+    可以思考一下，为什么不把连续定义成 \(\lim\limits_{x\to x_0} \,f(x) = \,f(x_0)\)．
   \end{remark}
 \end{definition}
 
@@ -21,7 +21,11 @@
 
 \begin{theorem}
   \label{thm:contequivdefn}
-  函数\(\,f\mkern2mu\)在点\(x_0\)处连续的充分必要条件是：\(\lim\limits_{\fdx \to 0} \fwdf\,f(x_0) = 0\)，其中\(\fdx = x - x_0,\ \fwdf\,f(x_0) = {}\,f(x_0+\fdx) - f(x_0)\)．
+  设\(x_0\)是函数\(\,f\)定义域上的一个聚点\footnote{就是说，\(x_0\)是\(\dom{\,f}\)的一个聚点且\(x_0 \in \dom{\,f}\)．}．函数\(\,f\)在点\(x_0\)处连续的充分必要条件是：
+  \begin{equation*}
+    \lim_{\fdx \to 0} \fwdf\,f(x_0) = 0,
+  \end{equation*}
+  其中\(\fdx = x - x_0,\ \fwdf\,f(x_0) = {}\,f(x_0+\fdx) - f(x_0)\)．
 
   \begin{proof}
     先证必要性．根据定理~\ref{thm:limfunccomp}和~\ref{thm:limfunc4ops}，有
@@ -44,12 +48,16 @@
 \end{theorem}
 
 \begin{definition*}
-  若\(\lim\limits_{x\to x_0^-}\,f(x) = \,f(x_0)\)，则称函数\(\,f\mkern2mu\)在点\(x_0\)处左连续；若\(\lim\limits_{x\to x_0^+} \,f(x) = \,f(x_0)\)，则称函数\(\,f\mkern2mu\)在点\(x_0\)处右连续．
+  设\(x_0\)是函数\(\,f\)定义域上的一个左聚点．函数\(\,f\)在点\(x_0\)处左连续，当且仅当：
+  \begin{equation*}
+    \lim_{x\to x_0^-}\,f(x) = \,f(x_0).
+  \end{equation*}
+  右连续的定义类似．
 \end{definition*}
 
 \begin{theorem}
   \label{thm:contsided}
-  函数\(\,f\mkern2mu\)在点\(x_0\)处连续的充分必要条件是它在此处左连续且右连续．
+  设\(x_0\)是函数\(\,f\)定义域上的一个内点．函数\(\,f\)在点\(x_0\)处连续的充分必要条件是它在此处左连续且右连续．
 
   \begin{proof}
     使用上述定义和定理~\ref{thm:limfuncsided}即可得证．
@@ -58,7 +66,7 @@
 
 \begin{theorem}
   \label{thm:contequiv}
-  函数\(\,f\mkern2mu\)在点\(x_0\)处连续的充分必要条件是：对于任意的数列\(\Seq{x_n}\)，当它收敛于\(x_0\)时，就一定有数列\(\Seq{\,f(x_n)}\)收敛于\(\,f(x_0)\)．
+  函数\(\,f\)在点\(x_0\)处连续的充分必要条件是：对于函数\(\,f\)定义域上的任意数列\(\Seq{x_n}\)，当它收敛于\(x_0\)时，就一定有数列\(\Seq{\,f(x_n)}\)收敛于\(\,f(x_0)\)．
 
   % TODO: Complete the proof
   \begin{proof}
@@ -67,7 +75,7 @@
 \end{theorem}
 
 \begin{remark}
-  我们用\(\,f \in C(a, b)\)来表示“函数\(\,f\mkern2mu\)在开区间\((a,b)\)上的每一点都连续”．类似地，在闭区间或者半开半闭区间上，当它在除去端点的每一点都连续，在闭的左端点右连续，在闭的右端点左连续时，也有类似的记号．此时，我们简称函数\(\,f\mkern2mu\)在此区间上连续．
+  我们用\(\,f \in C(a, b)\)来表示“函数\(\,f\)在开区间\((a,b)\)上的每一点都连续”．类似地，在闭区间或者半开半闭区间上，当它在除去端点的每一点都连续，在闭的左端点右连续，在闭的右端点左连续时，也有类似的记号．此时，我们简称函数\(\,f\)在此区间上连续．
 \end{remark}
 
 \begin{example*}
@@ -806,7 +814,7 @@
 
 \begin{definition}[一致连续]
   \label{defn:unicont}
-  设函数\(\,f\mkern2mu\)在区间\(I\)上有定义．对于任意的\(ε > 0\)都存在\(δ > 0\)使得：对于\(I\)上的任意两点\(x\)和\(y\)，当\(\abs*{\,x - y\,} < δ\)时都有\(\abs*{\mkern6mu f(x) - f(y)\,} < ε\)．此时，我们称函数\(\,f\mkern2mu\)在\(I\)上\kenten{一致连续}．
+  设\(E\)是函数\(\,f\)定义域的一个子集．函数\(\,f\)在\(E\)上\kenten{一致连续}，当且仅当：对于任意的\(ε > 0\)都存在\(δ > 0\)使得当\(x, y \in E\)且\(\abs*{\,x - y\,} < δ\)时都有\(\abs*{\mkern6mu f(x) - f(y)\,} < ε\)．
 \end{definition}
 
 % https://math.stackexchange.com/a/728364/147999
@@ -867,7 +875,7 @@
       \le \frac{δ}{\sqrtδ}
       = ε.
     \end{gather*}
-    注意到上面的关系对于所有的\(a \ge 0\)的成立．% 又由于说“区间\(\brktparen{0,+\infty}\)上的任意两点\(x\)和\(y\)当\({}\abs*{\,x - y\,} < δ\)时满足某个条件”\kenten{等价于}说“所有滑动窗口\(\brktparen{a,a+δ}\)上的任意两点\(x\)和\(y\)满足某个条件”，因而得证．
+    注意到上面的关系对于所有的\(a \ge 0\)都成立．% 又由于说“区间\(\brktparen{0,+\infty}\)上的任意两点\(x\)和\(y\)当\({}\abs*{\,x - y\,} < δ\)时满足某个条件”\kenten{等价于}说“所有滑动窗口\(\brktparen{a,a+δ}\)上的任意两点\(x\)和\(y\)满足某个条件”，因而得证．
     事实上，对任意\(x, y \in \brktparen{0, +\infty}\)且\(\abs*{\,x-y\,} < δ\)，不妨设 \(x \le y\)，只需取 \(a = x \ge 0\)，便有 \(x, y \in \brktparen{a, a+\delta} = I_a\)，从而由上述滑动窗口内的估计即得 \({}\abs[\big]{\sqrt{x\mathstrut} - \!\sqrt{\smash{y}\mathstrut}\,} < ε\)。
   \end{proof}
 \end{example}
